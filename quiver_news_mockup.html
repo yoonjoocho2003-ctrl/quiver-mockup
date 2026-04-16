@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiver News — Mockup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; background: #0d0d0d; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #fff; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 56px; border-bottom: 1px solid #222; background: #0d0d0d; position: sticky; top: 0; z-index: 100; }
+  .nav-left { display: flex; align-items: center; gap: 32px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; }
+  .logo-box { width: 28px; height: 28px; background: #fff; border-radius: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 5px; }
+  .logo-box div { background: #000; border-radius: 1px; }
+  .nav-links { display: flex; gap: 22px; font-size: 13px; color: #888; }
+  .nav-links span { cursor: pointer; } .nav-links span:hover { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-search { background: #181818; border: 1px solid #2a2a2a; border-radius: 7px; padding: 7px 14px; font-size: 12px; color: #666; width: 200px; display: flex; align-items: center; gap: 8px; }
+  .btn-outline { border: 1px solid #444; border-radius: 20px; padding: 6px 16px; font-size: 12px; color: #ccc; background: transparent; cursor: pointer; }
+  .btn-fill { background: #fff; color: #000; border-radius: 20px; padding: 6px 16px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; }
+  .page-header { padding: 44px 40px 28px; display: flex; align-items: flex-start; justify-content: space-between; }
+  .page-header h1 { font-size: 38px; font-weight: 700; margin-bottom: 6px; }
+  .page-header p { font-size: 14px; color: #666; }
+  .alerts-btn { display: flex; align-items: center; gap: 6px; border: 1px solid #2a2a2a; border-radius: 8px; padding: 8px 16px; font-size: 13px; color: #aaa; background: transparent; cursor: pointer; white-space: nowrap; margin-top: 6px; }
+  .tabs-wrap { padding: 0 40px; border-bottom: 1px solid #222; display: flex; overflow-x: auto; }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tab { padding: 14px 16px; font-size: 13px; color: #777; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.2s; flex-shrink: 0; }
+  .tab:hover { color: #ccc; }
+  .tab.active { color: #fff; border-bottom-color: #fff; font-weight: 600; }
+  .content { padding: 36px 40px 64px; }
+  /* ALL NEWS */
+  .category-section { margin-bottom: 44px; }
+  .category-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .category-title { font-size: 16px; font-weight: 700; }
+  .category-more { font-size: 12px; color: #3ecfb2; cursor: pointer; display: flex; align-items: center; gap: 4px; border: 1px solid #2a6e5e; border-radius: 16px; padding: 5px 12px; }
+  .category-more:hover { background: #0e2e27; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .news-card { background: #141414; border: 1px solid #222; border-radius: 12px; overflow: hidden; cursor: pointer; transition: border-color 0.2s; display: flex; flex-direction: column; }
+  .news-card:hover { border-color: #3a3a3a; }
+  .card-thumb { width: 100%; aspect-ratio: 16/9; background: #1e1e1e; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .card-body { padding: 14px 16px 18px; flex: 1; display: flex; flex-direction: column; }
+  .card-title { font-size: 13px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; flex: 1; }
+  .card-meta { font-size: 11px; color: #555; }
+  .section-divider { border: none; border-top: 1px solid #1e1e1e; margin-bottom: 44px; }
+  /* LIST VIEW */
+  .list-view { display: flex; flex-direction: column; }
+  .list-item { display: flex; align-items: flex-start; gap: 24px; padding: 22px 0; border-bottom: 1px solid #1a1a1a; cursor: pointer; }
+  .list-item:hover .list-title { text-decoration: underline; }
+  .list-thumb { width: 120px; height: 80px; border-radius: 8px; flex-shrink: 0; background: #1e1e1e; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  .list-info { flex: 1; }
+  .list-title { font-size: 17px; font-weight: 700; line-height: 1.4; margin-bottom: 6px; color: #fff; }
+  .list-meta { font-size: 12px; color: #666; margin-bottom: 8px; }
+  .list-desc { font-size: 13px; color: #888; line-height: 1.6; }
+  .list-desc em { color: #3ecfb2; font-style: normal; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-left">
+    <div class="logo">
+      <div class="logo-box"><div></div><div></div><div></div><div></div></div>
+      QUIVER QUANTITATIVE
+    </div>
+    <div class="nav-links">
+      <span>Home</span><span>Datasets ▾</span><span>Strategies</span><span>Premium ▾</span><span>Pricing</span><span>More ▾</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search">🔍 Search Quiver...</div>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-fill">Join Quiver</button>
+  </div>
+</nav>
+<div class="page-header">
+  <div><h1>Quiver News</h1><p>The latest insights and financial news from Quiver Quantitative</p></div>
+  <button class="alerts-btn">+ News Alerts</button>
+</div>
+<div class="tabs-wrap" id="tabs">
+  <div class="tab active" onclick="switchTab(0)">All News</div>
+  <div class="tab" onclick="switchTab(1)">Breaking News</div>
+  <div class="tab" onclick="switchTab(2)">Summary</div>
+  <div class="tab" onclick="switchTab(3)">Contracts</div>
+  <div class="tab" onclick="switchTab(4)">Congress Trades</div>
+  <div class="tab" onclick="switchTab(5)">Funds</div>
+  <div class="tab" onclick="switchTab(6)">Government</div>
+  <div class="tab" onclick="switchTab(7)">Insiders</div>
+  <div class="tab" onclick="switchTab(8)">Legislation</div>
+  <div class="tab" onclick="switchTab(9)">Lobbying</div>
+  <div class="tab" onclick="switchTab(10)">Press Releases</div>
+  <div class="tab" onclick="switchTab(11)">External</div>
+</div>
+<div class="content" id="content"></div>
+<script>
+// Each category maps exactly to tab index
+const categories = [
+  { name: 'Breaking News', tabIdx: 1, cards: [
+    { icon: '📰', title: 'Trump Announces Two-Week Ceasefire With Iran Following Pakistan Mediation Effort', meta: '14 min ago · April 9, 2026 3:44 p.m. UTC' },
+    { icon: '📉', title: '$SMPL Stock is Down 20% Today. Here\'s What We See in Our Data.', meta: '47 min ago · April 9, 2026 2:57 p.m. UTC' },
+    { icon: '📉', title: '$USAR Stock is Down 4% Today. Here\'s What We See in Our Data.', meta: '47 min ago · April 9, 2026 2:57 p.m. UTC' },
+  ]},
+  { name: 'Summary', tabIdx: 2, cards: [
+    { icon: '📝', title: 'Summary: Fed Holds Rates Steady — What It Means for Markets', meta: '2 hours ago · April 9, 2026 2:00 p.m. UTC' },
+    { icon: '📝', title: 'Summary: Q1 2026 Earnings Season — Early Trends and Surprises', meta: '1 day ago · April 8, 2026' },
+    { icon: '📝', title: 'Summary: Tariff Escalation Update — Key Sectors to Watch', meta: '2 days ago · April 7, 2026' },
+  ]},
+  { name: 'Contracts', tabIdx: 3, cards: [
+    { icon: '🏢', title: 'New Defense Contract Worth $2.1B Awarded to Lockheed Martin', meta: '1 hour ago · April 9, 2026 3:00 p.m. UTC' },
+    { icon: '🏢', title: 'NASA Awards $800M Contract to SpaceX for Lunar Gateway Supply Missions', meta: '3 hours ago · April 9, 2026 1:30 p.m. UTC' },
+    { icon: '🏢', title: 'Department of Energy Awards $450M Grid Modernization Contract', meta: '1 day ago · April 8, 2026' },
+  ]},
+  { name: 'Congress Trades', tabIdx: 4, cards: [
+    { icon: '🏛️', title: 'Congress Trade: Representative Josh Gottheimer Just Disclosed New Stock Trades', meta: '5 hours ago · April 9, 2026 1:13 p.m. UTC' },
+    { icon: '🏛️', title: 'Congress Trade: Representative Byron Donalds Just Disclosed New Stock Trades', meta: '5 hours ago · April 9, 2026 1:13 p.m. UTC' },
+    { icon: '🏛️', title: 'Congress Trade: Representative Jonathan L. Jackson Just Disclosed New Stock Trades', meta: '5 hours ago · April 9, 2026 1:13 p.m. UTC' },
+  ]},
+  { name: 'Funds', tabIdx: 5, cards: [
+    { icon: '💼', title: 'Fund Update: 42,813 MICRON (MU) Shares Added to SAPIENT CAPITAL Portfolio', meta: '4 hours ago · April 9, 2026 1:30 p.m. UTC' },
+    { icon: '💰', title: 'Fund Update: Berkshire Hathaway Trims $AAPL Position by 3%', meta: '1 day ago · April 8, 2026' },
+    { icon: '📋', title: 'Fund Update: ARK Invest Adds $TSLA Shares in Latest 13F Filing', meta: '2 days ago · April 7, 2026' },
+  ]},
+  { name: 'Government', tabIdx: 6, cards: [
+    { icon: '🏦', title: 'Federal Reserve Holds Rates Steady in April Meeting — Unanimous Vote', meta: '1 day ago · April 8, 2026' },
+    { icon: '⚖️', title: 'SEC Files New Lawsuit Against Crypto Exchange for Unregistered Securities', meta: '3 hours ago · April 9, 2026 1:30 p.m. UTC' },
+    { icon: '🏛️', title: 'CFPB Announces New Rule on Credit Card Late Fees', meta: '2 days ago · April 7, 2026' },
+  ]},
+  { name: 'Insiders', tabIdx: 7, cards: [
+    { icon: '📊', title: 'Insider Sale: Director at $LUNR Sells 102,945 Shares', meta: '3 hours ago · April 9, 2026 2:10 p.m. UTC' },
+    { icon: '📊', title: 'Insider Sale: Chairman and CEO of $RMD Sells 4,991 Shares', meta: '3 hours ago · April 9, 2026 2:10 p.m. UTC' },
+    { icon: '📈', title: 'Insider Buy: CEO of $HOOD Purchases $500K in Company Stock', meta: '6 hours ago · April 9, 2026 12:00 p.m. UTC' },
+  ]},
+  { name: 'Legislation', tabIdx: 8, cards: [
+    { icon: '📜', title: 'Senate Passes Bipartisan AI Regulation Framework Bill 67-33', meta: '2 days ago · April 7, 2026' },
+    { icon: '📜', title: 'House Committee Advances Crypto Market Structure Bill', meta: '3 days ago · April 6, 2026' },
+    { icon: '📜', title: 'New Climate Legislation Targets Emissions Reporting for Public Companies', meta: '4 days ago · April 5, 2026' },
+  ]},
+  { name: 'Lobbying', tabIdx: 9, cards: [
+    { icon: '📋', title: 'Lobbying Update: $60,000 of ABBOTT LABORATORIES Lobbying Was Just Disclosed', meta: '5 hours ago · April 9, 2026 1:00 p.m. UTC' },
+    { icon: '📋', title: 'Lobbying Update: $60,000 of AIRBNB Lobbying Was Just Disclosed', meta: '5 hours ago · April 9, 2026 1:00 p.m. UTC' },
+    { icon: '📋', title: 'Lobbying Update: $220,000 of RIVIAN AUTOMOTIVE LLC Lobbying Was Just Disclosed', meta: '5 hours ago · April 9, 2026 1:00 p.m. UTC' },
+  ]},
+  { name: 'Press Releases', tabIdx: 10, cards: [
+    { icon: '📣', title: 'Rezolve Ai PLC Responds to Commerce.com Board Rejection of Acquisition Proposal', meta: '14 min ago · April 9, 2026 3:30 p.m. UTC' },
+    { icon: '📣', title: 'NVIDIA Announces Next-Generation Blackwell Ultra Architecture at GTC 2026', meta: '2 days ago · April 7, 2026' },
+    { icon: '📣', title: 'Apple Announces $500B US Investment Plan Over Next Four Years', meta: '3 days ago · April 6, 2026' },
+  ]},
+  { name: 'External', tabIdx: 11, cards: [
+    { icon: '🌐', title: 'Bloomberg: Fed Officials Signal Higher-for-Longer Rate Stance Into 2027', meta: '1 hour ago · April 9, 2026' },
+    { icon: '🌐', title: 'Reuters: China Retaliates With New Tariffs on US Agricultural Goods', meta: '3 hours ago · April 9, 2026' },
+    { icon: '🌐', title: 'WSJ: Tech Earnings Expected to Show Slowdown in Cloud Growth', meta: '5 hours ago · April 9, 2026' },
+  ]},
+];
+
+const listData = {
+  1: [
+    { icon: '📰', title: 'Trump Announces Two-Week Ceasefire With Iran Following Pakistan Mediation Effort', meta: '14 min ago | April 9, 2026 3:44 p.m. UTC', desc: 'Markets responded with a brief rally in energy and defense sectors following the surprise White House announcement.' },
+    { icon: '📉', title: '$SMPL Stock is Down 20% Today. Here\'s What We See in Our Data.', meta: '47 min ago | April 9, 2026 2:57 p.m. UTC', desc: '<em>$SMPL stock</em> has now fallen 20% today, according to our price data from Polygon. There has been approximately $59,948,916 of trading volume.' },
+    { icon: '📉', title: '$USAR Stock is Down 4% Today. Here\'s What We See in Our Data.', meta: '47 min ago | April 9, 2026 2:57 p.m. UTC', desc: '<em>$USAR stock</em> has now fallen 4% today, according to our price data from Polygon. There has been approximately $41,396,132 of trading volume.' },
+    { icon: '📰', title: 'Rezolve Ai PLC Responds to Commerce.com Board Rejection of Acquisition Proposal', meta: '14 min ago | April 9, 2026 3:30 p.m. UTC', desc: 'Rezolve Ai responds to Commerce.com\'s board rejection, criticizing their valuation and growth outlook.' },
+  ],
+  2: [
+    { icon: '📝', title: 'Summary: Fed Holds Rates Steady — What It Means for Markets', meta: '2 hours ago | April 9, 2026 2:00 p.m. UTC', desc: 'Key takeaways from the Federal Reserve\'s April meeting, including implications for equities and fixed income.' },
+    { icon: '📝', title: 'Summary: Q1 2026 Earnings Season — Early Trends and Surprises', meta: '1 day ago | April 8, 2026', desc: 'Early results from Q1 earnings season show mixed results, with tech outperforming and consumer staples lagging.' },
+    { icon: '📝', title: 'Summary: Tariff Escalation Update — Key Sectors to Watch', meta: '2 days ago | April 7, 2026', desc: 'A roundup of the latest tariff developments and which sectors face the most exposure heading into Q2.' },
+  ],
+  3: [
+    { icon: '🏢', title: 'New Defense Contract Worth $2.1B Awarded to Lockheed Martin', meta: '1 hour ago | April 9, 2026 3:00 p.m. UTC', desc: 'Pentagon announces major procurement contract for next-generation fighter jet components. $LMT shares up 1.2%.' },
+    { icon: '🏢', title: 'NASA Awards $800M Contract to SpaceX for Lunar Gateway Supply Missions', meta: '3 hours ago | April 9, 2026 1:30 p.m. UTC', desc: 'SpaceX secures another major government contract for deep space logistics and supply missions.' },
+    { icon: '🏢', title: 'Department of Energy Awards $450M Grid Modernization Contract', meta: '1 day ago | April 8, 2026', desc: 'A major utility infrastructure contract was awarded to a consortium led by Quanta Services.' },
+  ],
+  4: [
+    { icon: '🏛️', title: 'Congress Trade: Representative Josh Gottheimer Just Disclosed New Stock Trades', meta: '5 hours ago | April 9, 2026 1:13 p.m. UTC', desc: '<em>Representative Josh Gottheimer</em> just filed new stock trades, which we received from a STOCK Act disclosure. You can see the full list of trades on <em>Quiver Quantitative\'s</em> Congress trading tracker...' },
+    { icon: '🏛️', title: 'Congress Trade: Representative Byron Donalds Just Disclosed New Stock Trades', meta: '5 hours ago | April 9, 2026 1:13 p.m. UTC', desc: '<em>Representative Byron Donalds</em> just filed new stock trades, which we received from a STOCK Act disclosure. You can see the full list of trades on <em>Quiver Quantitative\'s</em> Congress trading tracker...' },
+    { icon: '🏛️', title: 'Congress Trade: Representative Jonathan L. Jackson Just Disclosed New Stock Trades', meta: '5 hours ago | April 9, 2026 1:13 p.m. UTC', desc: '<em>Representative Jonathan L. Jackson</em> just filed new stock trades, which we received from a STOCK Act disclosure. You can see the full list of trades on <em>Quiver Quantitative\'s</em> Congress trading tracker...' },
+    { icon: '🏛️', title: 'Congress Trade: Nancy Pelosi Files New Disclosure — $NVDA Options Purchase Reported', meta: '6 hours ago | April 9, 2026 12:00 p.m. UTC', desc: '<em>Representative Nancy Pelosi</em> filed a new STOCK Act disclosure including call options on <em>NVIDIA Corporation</em>...' },
+    { icon: '🏛️', title: 'Congress Trade: Senator Markwayne Mullin Adds Position in $XOM', meta: '1 day ago | April 8, 2026', desc: '<em>Senator Markwayne Mullin</em> disclosed a new purchase in Exxon Mobil via a STOCK Act Form 4 filing.' },
+  ],
+  5: [
+    { icon: '💼', title: 'Fund Update: 42,813 MICRON (MU) Shares Added to SAPIENT CAPITAL Portfolio', meta: '4 hours ago | April 9, 2026 1:30 p.m. UTC', desc: 'Hedge fund portfolio update detected. Sapient Capital LLC added a significant position in Micron Technology.' },
+    { icon: '💰', title: 'Fund Update: Berkshire Hathaway Trims $AAPL Position by 3%', meta: '1 day ago | April 8, 2026', desc: 'Warren Buffett\'s fund continues reducing Apple exposure. The position remains one of Berkshire\'s largest holdings.' },
+    { icon: '📋', title: 'Fund Update: ARK Invest Adds $TSLA Shares in Latest 13F Filing', meta: '2 days ago | April 7, 2026', desc: 'Cathie Wood\'s fund increases Tesla exposure significantly, citing autonomous vehicle growth trajectory.' },
+    { icon: '💼', title: 'Fund Update: Tiger Global Discloses New Position in $NVDA', meta: '2 days ago | April 7, 2026', desc: 'Tiger Global Management filed a 13F disclosing a new position in NVIDIA Corporation worth approximately $340M.' },
+  ],
+  6: [
+    { icon: '🏦', title: 'Federal Reserve Holds Rates Steady in April Meeting — Unanimous Vote', meta: '1 day ago | April 8, 2026', desc: 'FOMC vote was unanimous. Chair Powell signaled patience before any rate adjustments, citing persistent inflation.' },
+    { icon: '⚖️', title: 'SEC Files New Lawsuit Against Crypto Exchange for Unregistered Securities', meta: '3 hours ago | April 9, 2026 1:30 p.m. UTC', desc: 'Regulatory action may impact crypto-adjacent equities. The SEC alleges the exchange offered unregistered securities.' },
+    { icon: '🏛️', title: 'CFPB Announces New Rule on Credit Card Late Fees', meta: '2 days ago | April 7, 2026', desc: 'The Consumer Financial Protection Bureau finalized a rule capping credit card late fees at $8 per incident.' },
+  ],
+  7: [
+    { icon: '📊', title: 'Insider Sale: Director at $LUNR Sells 102,945 Shares', meta: '3 hours ago | April 9, 2026 2:10 p.m. UTC', desc: 'A major insider sale reported at Intuitive Machines. The director sold at an average price of $6.42 per share.' },
+    { icon: '📊', title: 'Insider Sale: Chairman and CEO of $RMD Sells 4,991 Shares', meta: '3 hours ago | April 9, 2026 2:10 p.m. UTC', desc: 'ResMed CEO Mick Farrell sold shares worth approximately $780K at market price per Form 4 filing.' },
+    { icon: '📈', title: 'Insider Buy: CEO of $HOOD Purchases $500K in Company Stock', meta: '6 hours ago | April 9, 2026 12:00 p.m. UTC', desc: 'Executive buy signals confidence in Robinhood\'s outlook ahead of Q1 earnings report next month.' },
+    { icon: '📉', title: 'Insider Sale: $NET Director Sells Large Position Ahead of Earnings', meta: '8 hours ago | April 9, 2026 10:00 a.m. UTC', desc: 'Cloudflare director disclosed a significant open-market sale, raising eyebrows ahead of Q1 report.' },
+  ],
+  8: [
+    { icon: '📜', title: 'Senate Passes Bipartisan AI Regulation Framework Bill 67-33', meta: '2 days ago | April 7, 2026', desc: 'A landmark AI oversight bill passed the Senate, heading to the House for reconciliation.' },
+    { icon: '📜', title: 'House Committee Advances Crypto Market Structure Bill', meta: '3 days ago | April 6, 2026', desc: 'The Financial Services Committee advanced a bill providing clearer regulatory guidelines for digital assets.' },
+    { icon: '📜', title: 'New Climate Legislation Targets Emissions Reporting for Public Companies', meta: '4 days ago | April 5, 2026', desc: 'SEC-aligned legislation would require public companies to disclose Scope 1, 2, and 3 emissions annually.' },
+  ],
+  9: [
+    { icon: '📋', title: 'Lobbying Update: $60,000 of ABBOTT LABORATORIES Lobbying Was Just Disclosed', meta: '5 hours ago | April 9, 2026 1:00 p.m. UTC', desc: 'Abbott Laboratories disclosed lobbying activity worth $60,000. Track all corporate lobbying data on Quiver.' },
+    { icon: '📋', title: 'Lobbying Update: $60,000 of AIRBNB Lobbying Was Just Disclosed', meta: '5 hours ago | April 9, 2026 1:00 p.m. UTC', desc: 'Airbnb disclosed lobbying expenditures targeting housing and short-term rental regulation legislation.' },
+    { icon: '📋', title: 'Lobbying Update: $220,000 of RIVIAN AUTOMOTIVE LLC Lobbying Was Just Disclosed', meta: '5 hours ago | April 9, 2026 1:00 p.m. UTC', desc: 'Rivian filed lobbying disclosures around EV tax credits and clean energy infrastructure legislation.' },
+    { icon: '📋', title: 'Lobbying Update: $180,000 of AMAZON Lobbying Disclosed', meta: '1 day ago | April 8, 2026', desc: 'Amazon\'s lobbying disclosure targets proposed cloud computing antitrust and data privacy legislation.' },
+  ],
+  10: [
+    { icon: '📣', title: 'Rezolve Ai PLC Responds to Commerce.com Board Rejection of Acquisition Proposal', meta: '14 min ago | April 9, 2026 3:30 p.m. UTC', desc: 'Rezolve Ai criticizes Commerce.com\'s board rejection, citing undervaluation and strong growth outlook.' },
+    { icon: '📣', title: 'NVIDIA Announces Next-Generation Blackwell Ultra Architecture at GTC 2026', meta: '2 days ago | April 7, 2026', desc: 'Jensen Huang unveils new AI chip architecture promising 3x performance improvement over previous generation.' },
+    { icon: '📣', title: 'Apple Announces $500B US Investment Plan Over Next Four Years', meta: '3 days ago | April 6, 2026', desc: 'Apple commits to major domestic investment including new manufacturing facilities across five states.' },
+  ],
+  11: [
+    { icon: '🌐', title: 'Bloomberg: Fed Officials Signal Higher-for-Longer Rate Stance Into 2027', meta: '1 hour ago | April 9, 2026', desc: 'External coverage from Bloomberg suggesting the Fed may keep rates elevated longer than markets expect.' },
+    { icon: '🌐', title: 'Reuters: China Retaliates With New Tariffs on US Agricultural Goods', meta: '3 hours ago | April 9, 2026', desc: 'China announced retaliatory tariffs targeting soybeans, corn, and pork in response to US trade restrictions.' },
+    { icon: '🌐', title: 'WSJ: Tech Earnings Expected to Show Slowdown in Cloud Growth', meta: '5 hours ago | April 9, 2026', desc: 'Wall Street Journal analysis suggests cloud revenue growth may decelerate across major providers in Q1 2026.' },
+  ],
+};
+
+let activeTab = 0;
+
+function switchTab(idx) {
+  activeTab = idx;
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  render();
+}
+
+function goToTab(idx) {
+  switchTab(idx);
+  document.querySelectorAll('.tab')[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+}
+
+function renderAllNews() {
+  let html = '';
+  categories.forEach((cat, ci) => {
+    html += `<div class="category-section">
+      <div class="category-header">
+        <div class="category-title">${cat.name}</div>
+        <div class="category-more" onclick="goToTab(${cat.tabIdx})">${cat.name} &nbsp;›</div>
+      </div>
+      <div class="cards-grid">`;
+    cat.cards.forEach(c => {
+      html += `<div class="news-card">
+        <div class="card-thumb">${c.icon}</div>
+        <div class="card-body">
+          <div class="card-title">${c.title}</div>
+          <div class="card-meta">${c.meta}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    if (ci < categories.length - 1) html += `<hr class="section-divider">`;
+  });
+  return html;
+}
+
+function renderList(tabIdx) {
+  const items = listData[tabIdx] || [];
+  if (!items.length) return `<div style="color:#555;padding:60px 0;text-align:center;font-size:14px;">No articles found.</div>`;
+  let html = `<div class="list-view">`;
+  items.forEach(a => {
+    html += `<div class="list-item">
+      <div class="list-thumb">${a.icon}</div>
+      <div class="list-info">
+        <div class="list-title">${a.title}</div>
+        <div class="list-meta">${a.meta}</div>
+        <div class="list-desc">${a.desc}</div>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function render() {
+  document.getElementById('content').innerHTML = activeTab === 0 ? renderAllNews() : renderList(activeTab);
+}
+
+render();
+</script>
+</body>
+</html>

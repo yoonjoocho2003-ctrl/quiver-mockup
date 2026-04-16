@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiver Quantitative — Home (Mockup)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0d0d0d; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #fff; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+    border-bottom: 1px solid #222; background: #0d0d0d;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-left { display: flex; align-items: center; gap: 32px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.6px; }
+  .logo-box { width: 28px; height: 28px; background: #fff; border-radius: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 5px; }
+  .logo-box div { background: #000; border-radius: 1px; }
+  .nav-links { display: flex; gap: 22px; font-size: 13px; color: #888; }
+  .nav-links span { cursor: pointer; transition: color 0.2s; }
+  .nav-links span:hover { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-search { background: #181818; border: 1px solid #2a2a2a; border-radius: 7px; padding: 7px 14px; font-size: 12px; color: #666; width: 200px; display: flex; align-items: center; gap: 8px; }
+  .btn-outline { border: 1px solid #444; border-radius: 20px; padding: 6px 16px; font-size: 12px; color: #ccc; background: transparent; cursor: pointer; transition: border-color 0.2s; }
+  .btn-outline:hover { border-color: #888; }
+  .btn-fill { background: #fff; color: #000; border-radius: 20px; padding: 6px 16px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; }
+
+  /* MAIN CONTENT */
+  main { padding: 52px 40px 48px; max-width: 900px; }
+
+  h1 { font-size: 46px; font-weight: 700; line-height: 1.1; margin-bottom: 10px; }
+  .subtitle { font-size: 15px; color: #777; margin-bottom: 26px; }
+
+  .search-box {
+    background: #161616; border: 1px solid #2a2a2a; border-radius: 10px;
+    padding: 13px 18px; font-size: 14px; color: #555;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+
+  .trending-label { font-size: 12px; color: #555; margin-bottom: 10px; }
+  .pills { display: flex; gap: 8px; margin-bottom: 44px; flex-wrap: wrap; }
+  .pill {
+    background: #181818; border: 1px solid #272727; border-radius: 20px;
+    padding: 6px 13px; font-size: 12px; display: flex; align-items: center; gap: 7px; color: #ccc;
+    cursor: pointer;
+  }
+  .pill:hover { border-color: #444; }
+  .avatar { width: 18px; height: 18px; border-radius: 50%; background: #2d4a6e; display: inline-flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; }
+
+  /* CAROUSEL SECTION */
+  .news-section-label {
+    font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px;
+  }
+
+  .carousel-outer { overflow: hidden; width: 100%; }
+  .carousel-track { display: flex; transition: transform 0.42s cubic-bezier(0.25,0.46,0.45,0.94); }
+
+  .carousel-item {
+    flex: 0 0 62%;
+    padding: 0 10px;
+    transition: opacity 0.4s, filter 0.4s, transform 0.4s;
+  }
+  .carousel-item.is-active { opacity: 1; filter: none; transform: scale(1); }
+  .carousel-item.is-side { opacity: 0.4; filter: blur(2px); transform: scale(0.96); }
+
+  .news-card { background: #161616; border: 1px solid #242424; border-radius: 14px; overflow: hidden; }
+  .news-thumb {
+    width: 100%; aspect-ratio: 16/8;
+    background: #1e1e1e; display: flex; align-items: center; justify-content: center; font-size: 52px;
+  }
+  .news-body { padding: 18px 22px 22px; }
+  .news-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #2a6e5e; border-radius: 20px;
+    padding: 6px 14px; font-size: 12px; color: #3ecfb2;
+    background: transparent; cursor: pointer; margin-bottom: 12px;
+  }
+  .news-title { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; }
+  .news-meta { font-size: 12px; color: #555; }
+
+  .controls {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 18px; padding: 0 10px;
+  }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #333; cursor: pointer; transition: all 0.25s; }
+  .dot.on { background: #fff; width: 22px; border-radius: 4px; }
+  .arrows { display: flex; gap: 10px; }
+  .arr {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid #333; background: #181818;
+    color: #aaa; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; user-select: none; transition: all 0.2s;
+  }
+  .arr:hover { border-color: #777; color: #fff; background: #252525; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="logo">
+      <div class="logo-box"><div></div><div></div><div></div><div></div></div>
+      QUIVER QUANTITATIVE
+    </div>
+    <div class="nav-links">
+      <span>Home</span>
+      <span>Datasets ▾</span>
+      <span>Strategies</span>
+      <span>Premium ▾</span>
+      <span>Pricing</span>
+      <span>More ▾</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search">🔍 Search Quiver...</div>
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-fill">Join Quiver</button>
+  </div>
+</nav>
+
+<main>
+  <h1>Trade Like an Insider</h1>
+  <p class="subtitle">Track the forces that move the markets</p>
+
+  <div class="search-box">🔍 Search stocks, politicians, and more...</div>
+
+  <p class="trending-label">Trending Now On Quiver:</p>
+  <div class="pills">
+    <div class="pill"><div class="avatar">NP</div>Track Nancy Pelosi</div>
+    <div class="pill"><div class="avatar">MM</div>Track Markwayne Mullin</div>
+    <div class="pill"><div class="avatar">JV</div>Track J.D. Vance</div>
+  </div>
+
+  <div class="news-section-label">Quiver News</div>
+
+  <div class="carousel-outer">
+    <div class="carousel-track" id="track"></div>
+  </div>
+
+  <div class="controls">
+    <div class="dots" id="dots"></div>
+    <div class="arrows">
+      <div class="arr" onclick="move(-1)">←</div>
+      <div class="arr" onclick="move(1)">→</div>
+    </div>
+  </div>
+</main>
+
+<script>
+const articles = [
+  { btn: 'Launch Quiver News', icon: '📰', title: 'Trump Announces Two-Week Ceasefire With Iran Following Pakistan Mediation Effort', meta: '14 min ago · April 9, 2026' },
+  { btn: 'Track Congress', icon: '🏛️', title: 'Congress Trade: Representative Jonathan L. Jackson Just Disclosed New Stock Trades', meta: '2 hours ago · April 9, 2026' },
+  { btn: 'Track Insiders', icon: '📊', title: 'Insider Sale: Chairman and CEO of $RMD Sells 4,991 Shares', meta: '3 hours ago · April 9, 2026' },
+  { btn: 'Track Hedge Funds', icon: '💼', title: 'Fund Update: 42,813 MICRON (MU) Shares Added to SAPIENT CAPITAL Portfolio', meta: '4 hours ago · April 9, 2026' },
+  { btn: 'Launch Quiver News', icon: '🏢', title: 'Lobbying Update: $60,000 of ABBOTT LABORATORIES Lobbying Was Just Disclosed', meta: '1 hour ago · April 9, 2026' },
+];
+
+let cur = 0;
+const track = document.getElementById('track');
+const dotsEl = document.getElementById('dots');
+
+function build() {
+  track.innerHTML = '';
+  articles.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'carousel-item ' + (i === cur ? 'is-active' : 'is-side');
+    div.id = 'item' + i;
+    div.innerHTML = `<div class="news-card">
+      <div class="news-thumb">${a.icon}</div>
+      <div class="news-body">
+        <div class="news-btn">${a.btn} ›</div>
+        <div class="news-title">${a.title}</div>
+        <div class="news-meta">${a.meta}</div>
+      </div>
+    </div>`;
+    track.appendChild(div);
+  });
+}
+
+function render() {
+  const itemW = track.children[0].offsetWidth;
+  const outerW = track.parentElement.offsetWidth;
+  const offset = (outerW / 2) - (itemW / 2) - (cur * itemW);
+  track.style.transform = `translateX(${offset}px)`;
+  for (let i = 0; i < articles.length; i++) {
+    document.getElementById('item' + i).className = 'carousel-item ' + (i === cur ? 'is-active' : 'is-side');
+  }
+  dotsEl.innerHTML = '';
+  articles.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === cur ? ' on' : '');
+    d.onclick = () => { cur = i; render(); };
+    dotsEl.appendChild(d);
+  });
+}
+
+function move(dir) {
+  cur = (cur + dir + articles.length) % articles.length;
+  render();
+}
+
+build();
+setTimeout(render, 50);
+window.addEventListener('resize', render);
+</script>
+</body>
+</html>
